@@ -84,7 +84,7 @@ function convertImages() {
   }
 
   const files = fs.readdirSync('./source/original')
-    .filter(f => /\.(png|jpg|jpeg|webp|webm|jxl|heic)$/i.test(f))
+    .filter(f => /\.(png|jpg|jpeg|webp|webm|jxl|heic|HEIC)$/i.test(f))
     .sort();
 
   const stats = { moved: 0, converted: 0, total: 0, source: files.length };
@@ -174,7 +174,7 @@ function convertImages() {
 
       // color profile conversion (graphicsmagick)
       let profileParams = ""
-      if (['.heic'].includes(ext) || baseName.includes('dp3')) {
+      if (['.heic', '.HEIC'].includes(ext) || baseName.includes('dp3')) {
         profileParams = "-profile vendor/profiles/DisplayP3-v4.icc -profile vendor/profiles/sRGB-v4.icc"
       }
 
