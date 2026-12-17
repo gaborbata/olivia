@@ -149,7 +149,7 @@ function convertImages() {
       // Value 6: Rotate 90° CW (common when holding a smartphone upright)
       // Value 7: Mirror horizontal and rotate 90° CW
       // Value 8: Rotate 270° CW (or 90° counterclockwise)
-      if ((run(`gm identify -format "%[EXIF:Orientation]" "${imagePath}"`) || "").includes("6")) {
+      if (!['.heic', '.HEIC'].includes(ext) && (run(`gm identify -format "%[EXIF:Orientation]" "${imagePath}"`) || "").includes("6")) {
         rotateParam = "-rotate 90"
       }
       if (baseName.includes("rot90")) rotateParam = "-rotate 90";
